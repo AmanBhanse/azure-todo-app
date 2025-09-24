@@ -32,12 +32,14 @@ npm install -g azurite
 ## 📦 Installation
 
 1. **Clone the repository**:
+
    ```bash
    git clone <your-repo-url>
    cd Porsche
    ```
 
 2. **Install dependencies**:
+
    ```bash
    npm install
    ```
@@ -59,6 +61,7 @@ npm install -g azurite
 ### Option 2: Manual Setup
 
 1. **Start Azurite** (in a separate terminal):
+
    ```bash
    azurite --silent --location ./azurite --debug ./azurite/debug.log
    ```
@@ -73,11 +76,13 @@ The application will be available at: `http://localhost:7071`
 ## 🌐 API Endpoints
 
 ### 1. Display All TODOs
+
 - **Method**: `GET`
 - **URL**: `http://localhost:7071/api/displayTodos`
 - **Description**: Returns all TODO items as JSON
 
 **Example Response**:
+
 ```json
 [
   {
@@ -96,31 +101,37 @@ The application will be available at: `http://localhost:7071`
 ```
 
 ### 2. Add New TODO Item
+
 - **Method**: `POST` or `GET`
 - **URL**: `http://localhost:7071/api/addTodoItem?title=<your-todo-title>`
 - **Description**: Adds a new TODO item with the specified title
 
 **Example**:
+
 ```bash
 curl "http://localhost:7071/api/addTodoItem?title=Buy groceries"
 ```
 
 **Example Response**:
+
 ```
 Created New Todo with :{"title":"Buy groceries","done":false}
 ```
 
 ### 3. Delete TODO Item
+
 - **Method**: `POST` or `GET`
 - **URL**: `http://localhost:7071/api/deleteTodoItem?index=<item-index>`
 - **Description**: Deletes a TODO item by its index (0-based)
 
 **Example**:
+
 ```bash
 curl "http://localhost:7071/api/deleteTodoItem?index=0"
 ```
 
 **Example Response**:
+
 ```
 OPERATION SUCCESS : Deleted Item
 ```
@@ -143,6 +154,7 @@ curl "http://localhost:7071/api/deleteTodoItem?index=1"
 ### Using a Web Browser
 
 Simply navigate to the URLs in your browser:
+
 - `http://localhost:7071/api/displayTodos`
 - `http://localhost:7071/api/addTodoItem?title=Test Task`
 - `http://localhost:7071/api/deleteTodoItem?index=0`
@@ -196,6 +208,7 @@ npm test
 ### VS Code Settings
 
 The project includes optimized VS Code settings for Azure Functions development:
+
 - Auto-deployment configuration
 - TypeScript language support
 - Debug configuration for Node.js
@@ -231,16 +244,19 @@ The project includes optimized VS Code settings for Azure Functions development:
 ## 🚀 Deployment to Azure
 
 1. **Login to Azure**:
+
    ```bash
    az login
    ```
 
 2. **Create a Resource Group**:
+
    ```bash
    az group create --name myResourceGroup --location westus2
    ```
 
 3. **Create a Storage Account**:
+
    ```bash
    az storage account create --name mystorageaccount \
      --resource-group myResourceGroup \
@@ -249,6 +265,7 @@ The project includes optimized VS Code settings for Azure Functions development:
    ```
 
 4. **Create a Function App**:
+
    ```bash
    az functionapp create --resource-group myResourceGroup \
      --consumption-plan-location westus2 \
@@ -269,16 +286,18 @@ The project includes optimized VS Code settings for Azure Functions development:
 ### Common Issues
 
 1. **Port 7071 already in use**:
+
    ```bash
    # Kill the process using the port
    lsof -ti:7071 | xargs kill -9
    ```
 
 2. **Azurite not starting**:
+
    ```bash
    # Check if Azurite is installed globally
    npm list -g azurite
-   
+
    # Reinstall if necessary
    npm install -g azurite
    ```
@@ -292,6 +311,7 @@ The project includes optimized VS Code settings for Azure Functions development:
 ### Debug Mode
 
 To debug the application in VS Code:
+
 1. Set breakpoints in your TypeScript code
 2. Press `F5` or go to Run > Start Debugging
 3. The debugger will attach to the running Functions host
@@ -300,8 +320,8 @@ To debug the application in VS Code:
 
 ```typescript
 type TodoItem = {
-  title: string;    // The task description
-  done: boolean;    // Completion status
+  title: string; // The task description
+  done: boolean; // Completion status
 };
 ```
 
@@ -320,6 +340,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 👨‍💻 Author
 
 **Your Name**
+
 - GitHub: [@yourusername](https://github.com/yourusername)
 - Email: your.email@example.com
 
