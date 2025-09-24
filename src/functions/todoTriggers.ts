@@ -22,13 +22,40 @@ export async function displayTodos(
   request: HttpRequest,
   context: InvocationContext
 ) {
-  console.log("Displaying Todos", todoList);
-
   return { body: JSON.stringify(todoList) };
+}
+
+export async function addTodoItem(
+  request: HttpRequest,
+  context: InvocationContext
+): Promise<HttpResponseInit> {
+  const title = request.query.get("title");
+
+  if (!title) {
+    return {
+      body: "OPERATION FAILED : Please provide query param 'title' in the endpoint, Example : /addTodoItem?title=Wake up at 6AM",
+    };
+  }
+  const newTodoItem: TodoItem = {
+    title: title,
+    done: false,
+  };
+
+  todoList.push(newTodoItem);
+
+  return {
+    body: "Created New Todo with :" + JSON.stringify(newTodoItem),
+  };
 }
 
 app.http("displayTodos", {
   methods: ["GET"],
   authLevel: "anonymous",
   handler: displayTodos,
+});
+
+app.http("addTodoItem", {
+  methods: ["POST", "GET"],
+  authLevel: "anonymous",
+  handler: addTodoItem,
 });
