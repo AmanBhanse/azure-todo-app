@@ -48,6 +48,29 @@ export async function addTodoItem(
   };
 }
 
+export async function deleteTodo(
+  request: HttpRequest,
+  context: InvocationContext
+): Promise<HttpResponseInit> {
+  const index = Number(request.query.get("index"));
+  if (index == null || index == undefined) {
+    return {
+      body: "OPERATION FAILED : Please provide query param 'index' in the endpoint",
+    };
+  } else if (index < 0 || index >= todoList.length) {
+    return {
+      body: "OPERATION FAILED :  Provided index is out of bound",
+    };
+  }
+
+  //LOGIC
+  todoList.splice(index, 1);
+
+  return {
+    body: "OPERATION SUCCESS : Deleted Item",
+  };
+}
+
 app.http("displayTodos", {
   methods: ["GET"],
   authLevel: "anonymous",
@@ -58,4 +81,10 @@ app.http("addTodoItem", {
   methods: ["POST", "GET"],
   authLevel: "anonymous",
   handler: addTodoItem,
+});
+
+app.http("deleteTodoItem", {
+  methods: ["POST", "GET"],
+  authLevel: "anonymous",
+  handler: deleteTodo,
 });
